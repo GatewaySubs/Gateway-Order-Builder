@@ -514,6 +514,8 @@
     font-size: 13px;
     padding: 2px 0 2px 32px;
   }
+  /* Notes on single items: highlighted so they don't get lost on a long sheet. */
+  .hl-note { background: #fff176; color: #000 !important; font-weight: 800; font-style: normal !important; font-size: inherit !important; padding: 0 4px; border-radius: 3px; }
 
   .supplies-box {
     background: var(--navy);
@@ -1988,7 +1990,7 @@
         html += `<div class="sheet-item"><span class="sheet-qty">${b.qty}x</span><span class="sheet-name"><strong>${escHtml(breakfastLabel(b))}</strong></span></div>`;
         if (b.mods) html += `<div class="sheet-sub" style="color:var(--green);font-weight:600;">${escHtml(b.mods)}</div>`;
         if (b.name) html += `<div class="sheet-sub sheet-sub-check">Label: <strong>${escHtml(b.name)}</strong></div>`;
-        if (b.note) html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;">Note: ${escHtml(b.note)}</div>`;
+        if (b.note) html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;"><span class="hl-note">Note: ${escHtml(b.note)}</span></div>`;
       });
       html += `</div>`;
     }
@@ -2003,10 +2005,10 @@
         const rcut = rackCutNote(id);
         html += `<div class="sheet-item"><span class="sheet-qty">${qty}x</span><span class="sheet-name"><strong>${size} Rack</strong>${rcut ? ` <span style="color:var(--blue);font-weight:600;">· ${rcut}</span>` : ''}</span></div>`;
         readSandwichRows(id).forEach(s => {
-          html += `<div class="sheet-sub">- ${s.qty}x ${s.type}${s.note ? ' <em style="color:var(--gold);font-size:11px;">(' + s.note + ')</em>' : ''}</div>`;
+          html += `<div class="sheet-sub">- ${s.qty}x ${s.type}${s.note ? ' <em class="hl-note" style="color:var(--gold);font-size:11px;">(' + s.note + ')</em>' : ''}</div>`;
         });
         const cardNote = document.getElementById(id + '-card-note')?.value?.trim();
-        if (cardNote) html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;">Note: ${cardNote}</div>`;
+        if (cardNote) html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;"><span class="hl-note">Note: ${cardNote}</span></div>`;
       });
       html += `</div>`;
     }
@@ -2020,10 +2022,10 @@
         const qty = document.getElementById(id+'-qty')?.value || '1';
         html += `<div class="sheet-item"><span class="sheet-qty">${qty}x</span><span class="sheet-name"><strong>Platter</strong>${size ? ' - ' + size : ''}</span></div>`;
         readSandwichRows(id).forEach(s => {
-          html += `<div class="sheet-sub">- ${s.qty}x ${s.type}${s.note ? ' <em style="color:var(--gold);font-size:11px;">(' + s.note + ')</em>' : ''}</div>`;
+          html += `<div class="sheet-sub">- ${s.qty}x ${s.type}${s.note ? ' <em class="hl-note" style="color:var(--gold);font-size:11px;">(' + s.note + ')</em>' : ''}</div>`;
         });
         const cardNote = document.getElementById(id + '-card-note')?.value?.trim();
-        if (cardNote) html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;">Note: ${cardNote}</div>`;
+        if (cardNote) html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;"><span class="hl-note">Note: ${cardNote}</span></div>`;
       });
       html += `</div>`;
     }
@@ -2055,14 +2057,14 @@
           const lead = p.name ? `<strong>${escHtml(p.name)}</strong>${p.qty > 1 ? ' ×' + p.qty : ''}` : `<strong>${p.qty}x</strong>`;
           const bits = [];
           if (p.chip) bits.push(escHtml(p.chip));
-          if (p.note) bits.push(escHtml(p.note));
+          if (p.note) bits.push(`<span class="hl-note">${escHtml(p.note)}</span>`);
           html += `<div class="sheet-sub sheet-sub-check">${lead}${bits.length ? ' — ' + bits.join(' · ') : ''}</div>`;
         });
         const chipLine = Object.entries(grp.chips).map(([name, n]) => `${n}x ${name}`).join(' · ');
         if (chipLine) html += `<div class="sheet-sub">Chips: ${chipLine}</div>`;
-        grp.notes.forEach(n => { html += `<div class="sheet-sub"><em style="color:var(--gold);">${n}</em></div>`; });
+        grp.notes.forEach(n => { html += `<div class="sheet-sub"><em class="hl-note" style="color:var(--gold);">${n}</em></div>`; });
       });
-      boxCardNotes.forEach(cn => { html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;">Note: ${cn}</div>`; });
+      boxCardNotes.forEach(cn => { html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;"><span class="hl-note">Note: ${cn}</span></div>`; });
       html += `</div>`;
     }
 
@@ -2081,7 +2083,7 @@
         html += `<div class="sheet-item"><span class="sheet-qty">${fs.qty}x</span><span class="sheet-name"><strong>${fs.type}</strong>${suffix}</span></div>`;
         if (fs.removed.length) html += `<div class="sheet-sub" style="color:var(--red);">No: ${fs.removed.join(', ')}</div>`;
         if (fs.added.length) html += `<div class="sheet-sub" style="color:var(--green);font-weight:600;">Add: ${fs.added.join(', ')}</div>`;
-        if (fs.note && fs.note.trim()) html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;">Note: ${escHtml(fs.note.trim())}</div>`;
+        if (fs.note && fs.note.trim()) html += `<div class="sheet-sub" style="color:var(--blue);font-style:italic;"><span class="hl-note">Note: ${escHtml(fs.note.trim())}</span></div>`;
       });
       customFullSubs.forEach(c => {
         html += `<div class="sheet-item"><span class="sheet-qty">${c.qty}x</span><span class="sheet-name">${escHtml(c.text)}</span></div>`;
@@ -2102,14 +2104,14 @@
       if (salad > 0) {
         html += `<div class="sheet-item"><span class="sheet-qty">${salad}x</span><span class="sheet-name">Garden Salad</span></div>`;
         saladRows.forEach((r, i) => {
-          if (r.note) html += `<div class="sheet-sub">${r.note}</div>`;
+          if (r.note) html += `<div class="sheet-sub"><span class="hl-note">${r.note}</span></div>`;
         });
       }
       if (saladC > 0) {
         html += `<div class="sheet-item"><span class="sheet-qty">${saladC}x</span><span class="sheet-name">Garden Salad</span></div>`;
         html += `<div class="sheet-sub sheet-sub-check">- ${saladC}x Add 12oz grilled chicken to salad</div>`;
         saladChickenRows.forEach((r, i) => {
-          if (r.note) html += `<div class="sheet-sub">${r.note}</div>`;
+          if (r.note) html += `<div class="sheet-sub"><span class="hl-note">${r.note}</span></div>`;
         });
       }
       html += `</div>`;
@@ -2119,7 +2121,7 @@
     if (cookies > 0) {
       html += `<div class="sheet-section"><div class="sheet-section-title">Cookies</div>`;
       html += `<div class="sheet-item"><span class="sheet-qty">${cookies}x</span><span class="sheet-name">Cookies</span></div>`;
-      if (noteCookies) html += `<div class="sheet-sub">${noteCookies}</div>`;
+      if (noteCookies) html += `<div class="sheet-sub"><span class="hl-note">${noteCookies}</span></div>`;
       html += `</div>`;
     }
 
@@ -2170,7 +2172,7 @@
       html += `<div class="sheet-section"><div class="sheet-section-title">Chips</div>`;
       activeChips.forEach(([id,label]) => { html += `<div class="sheet-item"><span class="sheet-qty">${getChip(id)}x</span><span class="sheet-name">${label}</span></div>`; });
       if (varietyChips > 0) html += `<div class="sheet-item"><span class="sheet-qty">${varietyChips}x</span><span class="sheet-name">Variety</span></div>`;
-      if (notesChips) html += `<div class="sheet-sub" style="font-style:italic;color:#555;">${notesChips}</div>`;
+      if (notesChips) html += `<div class="sheet-sub" style="font-style:italic;color:#555;"><span class="hl-note">${notesChips}</span></div>`;
       html += `</div>`;
     }
 
@@ -2873,6 +2875,9 @@
     window.print();
   }
 
+  // Highlighted note on the printout. The box and bold print even if "Print backgrounds" is off.
+  const HL_NOTE_PRINT = 'background:#fff176;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#000;font-weight:800;font-style:normal;border:2px solid #000;border-radius:4px;padding:0 6px;display:inline-block;';
+
   function buildPrintSheet(fontSize) {
     const sheet = document.getElementById('order-sheet');
     if (!sheet) return;
@@ -2916,10 +2921,14 @@
         const isSubCheck = item.classList.contains('sheet-sub-check');
         // Join the qty/tag span and the text span with a space so tags like
         // "SAUCE"/"GEN" don't glue onto the note text in print.
-        const parts = Array.from(item.children).map(c => c.textContent.trim()).filter(Boolean);
-        const rawText = parts.length > 1 ? parts.join(' ') : item.textContent.trim();
+        // Item notes (.hl-note) are marked before flattening to text, then shown highlighted.
+        const clone = item.cloneNode(true);
+        clone.querySelectorAll('.hl-note').forEach(n => { n.textContent = '\u0001' + n.textContent.trim() + '\u0002'; });
+        const parts = isSub ? [] : Array.from(clone.children).map(c => c.textContent.trim()).filter(Boolean);
+        const rawText = parts.length > 1 ? parts.join(' ') : clone.textContent.trim();
         // Add space after quantity like "1x" -> "1x "
-        const text = rawText.replace(/^(\d+x)([^ ])/, '$1 $2');
+        const text = escHtml(rawText.replace(/^(\d+x)([^ ])/, '$1 $2'))
+          .replace(/\u0001/g, `<span style="${HL_NOTE_PRINT}">`).replace(/\u0002/g, '</span>');
         // Allergy lines must shout on a kitchen sheet.
         const isAllergy = /allerg/i.test(text);
         const allergyStyle = isAllergy ? 'background:#000;color:#fff;padding:1px 8px;font-weight:900;' : '';
