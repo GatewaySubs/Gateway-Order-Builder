@@ -514,8 +514,8 @@
     font-size: 13px;
     padding: 2px 0 2px 32px;
   }
-  /* Notes on single items: highlighted so they don't get lost on a long sheet. */
-  .hl-note { background: #fff176; color: #000 !important; font-weight: 800; font-style: normal !important; font-size: inherit !important; padding: 0 4px; border-radius: 3px; }
+  /* Notes on single items: bold black so they don't get lost on a long sheet. */
+  .hl-note { color: #000 !important; font-weight: 800; font-style: normal !important; font-size: inherit !important; }
 
   .supplies-box {
     background: var(--navy);
@@ -2875,8 +2875,8 @@
     window.print();
   }
 
-  // Highlighted note on the printout. The box and bold print even if "Print backgrounds" is off.
-  const HL_NOTE_PRINT = 'background:#fff176;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#000;font-weight:800;font-style:normal;border:2px solid #000;border-radius:4px;padding:0 6px;display:inline-block;';
+  // Item notes on the printout: bold black text, nothing else.
+  const HL_NOTE_PRINT = 'color:#000;font-weight:800;font-style:normal;';
 
   function buildPrintSheet(fontSize) {
     const sheet = document.getElementById('order-sheet');
